@@ -1,1 +1,132 @@
-# telegram_premium
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<title>Premium Gallery</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#101516;color:white;
+ font-family:Arial,sans-serif;padding:18px;
+}
+h2{margin:12px 0 22px;font-size:25px}
+.subtitle{color:#9ba6a6;margin-bottom:22px}
+.grid{
+ display:grid;grid-template-columns:1fr 1fr;gap:14px;
+}
+.card{
+ background:#1d2426;border:1px solid #353e40;
+ border-radius:17px;overflow:hidden;cursor:pointer;
+}
+.cover{
+ height:145px;background:linear-gradient(135deg,#59666b,#24292d);
+ display:flex;align-items:center;justify-content:center;
+ font-size:45px;
+}
+.name{padding:15px 12px;font-size:17px;font-weight:bold}
+.page{display:none}
+.back{
+ background:#283234;border:0;color:white;
+ padding:12px 20px;border-radius:10px;margin-bottom:20px;
+}
+.profile{
+ height:160px;border-radius:15px;
+ background:linear-gradient(135deg,#52656a,#252b30);
+ display:flex;align-items:center;justify-content:center;
+ font-size:55px;
+}
+.tabs{
+ display:flex;justify-content:space-around;
+ padding:22px 0;border-bottom:1px solid #42494a;
+ color:#9daaaa;
+}
+.tabs span{cursor:pointer}
+.video{
+ margin-top:22px;height:210px;border-radius:14px;
+ background:linear-gradient(135deg,#5b5146,#252b30);
+ display:flex;align-items:center;justify-content:center;
+}
+.buy{
+ background:#20272c;color:white;border:0;
+ padding:15px 22px;border-radius:35px;
+ font-size:17px;cursor:pointer;
+}
+.buy strong{color:#ffcf43}
+</style>
+</head>
+<body>
+
+<div id="home">
+<h2>⭐ Premium Gallery</h2>
+<div class="subtitle">اكتشف مجموعتنا المميزة</div>
+<div class="grid" id="gallery"></div>
+</div>
+
+<div id="profile" class="page">
+<button class="back" onclick="goBack()">← رجوع</button>
+<div class="profile">👤</div>
+<h2 id="personName"></h2>
+<div class="tabs">
+<span>الكل</span>
+<span>الفيديوهات</span>
+<span>الصور</span>
+<span>الألبومات</span>
+</div>
+<div id="videos"></div>
+</div>
+
+<script>
+const people=[
+ "Creator 01","Creator 02",
+ "Creator 03","Creator 04",
+ "Creator 05","Creator 06",
+ "Creator 07","Creator 08"
+];
+
+const gallery=document.getElementById("gallery");
+
+people.forEach((name,i)=>{
+ const card=document.createElement("div");
+ card.className="card";
+ card.innerHTML=`
+ <div class="cover">👤</div>
+ <div class="name">${name}</div>`;
+ card.onclick=()=>openProfile(name);
+ gallery.appendChild(card);
+});
+
+function openProfile(name){
+ document.getElementById("home").style.display="none";
+ document.getElementById("profile").style.display="block";
+ document.getElementById("personName").textContent=name;
+ document.getElementById("videos").innerHTML="";
+ for(let i=1;i<=6;i++){
+  document.getElementById("videos").innerHTML+=`
+  <div class="video">
+   <button class="buy" onclick="buyContent(event)">
+   ▶ فتح مقابل <strong>⭐ 10</strong>
+   </button>
+  </div>`;
+ }
+}
+
+function goBack(){
+ document.getElementById("profile").style.display="none";
+ document.getElementById("home").style.display="block";
+}
+
+function buyContent(event){
+ event.stopPropagation();
+ alert("سيتم تفعيل الدفع الحقيقي بنجوم تيليجرام في المرحلة التالية ⭐");
+}
+
+if(window.Telegram && Telegram.WebApp){
+ Telegram.WebApp.ready();
+ Telegram.WebApp.expand();
+}
+</script>
+</body>
+</html>
